@@ -1,0 +1,23 @@
+# camp listing manifest — descriptive content for your plugin's page.
+# Edit freely and commit; camp ingests this file at each tagged release.
+# Schema: https://camp-registry.org/schema/listing.schema.json
+name: tiny_fontcolor
+summary: =====================
+description: |
+  The Tiny Font Color provides two toolbar buttons and menu entries to set
+  different text and background colors.
+category: tiny
+labels:
+  # Required disclosure labels — pick all that apply (RFC §4.7):
+  #   fully-free | freemium | paid-service | external-account
+  #   donation-supported | commercial-support-available
+  #   requires-core-patch (needs modifications to Moodle core to work)
+  - fully-free
+screenshots:
+  - path: screenshots/table_contextmenu.png
+    caption: Context menu with font selection in TinyMCE
+links:
+  issues: https://github.com/bfh/moodle-tiny_fontcolor/issues
+badges:
+  - endpoint: https://mdlshield.com/api/badge/tiny_fontcolor
+    link: https://mdlshield.com/plugins/tiny_fontcolor
