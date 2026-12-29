@@ -16,6 +16,8 @@
 
 namespace tiny_fontcolor;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+
 /**
  * Unit tests for the color list class of the fontcolor plugin.
  *
@@ -24,6 +26,7 @@ namespace tiny_fontcolor;
  * @copyright  2015 Stephan Robotta <stephan.robotta@bfh.ch>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversClass(color_list::class)]
 final class color_list_test extends \advanced_testcase {
     /**
      * @var color_list
@@ -44,8 +47,6 @@ final class color_list_test extends \advanced_testcase {
 
     /**
      * Test adding a color to the list.
-     * @covers \tiny_fontcolor\color_list::add_color()
-     * @covers \tiny_fontcolor\color_list::length()
      */
     public function test_add_color(): void {
         $this->assertEquals(2, $this->list->length());
@@ -55,7 +56,6 @@ final class color_list_test extends \advanced_testcase {
 
     /**
      * Test the json encoding.
-     * @covers \tiny_fontcolor\color_list::to_json()
      */
     public function test_to_json(): void {
 
@@ -68,7 +68,6 @@ final class color_list_test extends \advanced_testcase {
 
     /**
      * Test the css class representation.
-     * @covers \tiny_fontcolor\color_list::get_css_class_list()
      */
     public function test_get_css_class_list(): void {
         $this->list->add_color('Summer of 69', 'ff34ed');
@@ -92,7 +91,6 @@ final class color_list_test extends \advanced_testcase {
 
     /**
      * Test the color css string.
-     * @covers \tiny_fontcolor\color_list::get_css_string()
      */
     public function test_get_css_string(): void {
         $expected = ".tiny_fontcolor-backgroundcolors-black{background-color:#000000}\n"
