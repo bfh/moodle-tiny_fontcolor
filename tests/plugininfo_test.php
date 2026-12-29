@@ -17,6 +17,7 @@
 namespace tiny_fontcolor;
 
 use context_system;
+use PHPUnit\Framework\Attributes\CoversMethod;
 
 /**
  * Unit tests for the editor configuration produced by the fontcolor plugin.
@@ -26,6 +27,7 @@ use context_system;
  * @copyright  2026 Kristian Ringer <https://github.com/kristian-94>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(plugininfo::class, 'get_plugin_configuration_for_context')]
 final class plugininfo_test extends \advanced_testcase {
     /**
      * Set up.
@@ -38,8 +40,6 @@ final class plugininfo_test extends \advanced_testcase {
     /**
      * The use for table setting must reach the editor configuration so the client can
      * decide whether to use the defined colours in the table.
-     *
-     * @covers \tiny_fontcolor\plugininfo::get_plugin_configuration_for_context
      */
     public function test_usefortable_enabled_is_passed_to_configuration(): void {
         $config = plugininfo::get_plugin_configuration_for_context(context_system::instance(), [], []);
@@ -50,8 +50,6 @@ final class plugininfo_test extends \advanced_testcase {
     /**
      * When the setting is off (its default) the configuration must report it disabled, so
      * the shared palette is left untouched.
-     *
-     * @covers \tiny_fontcolor\plugininfo::get_plugin_configuration_for_context
      */
     public function test_usefortable_defaults_to_disabled(): void {
         set_config('usefortable', 0, 'tiny_fontcolor');
@@ -63,8 +61,6 @@ final class plugininfo_test extends \advanced_testcase {
     /**
      * The defined colours must reach the configuration as a flat [value, name, ...] list,
      * which is the shape the client maps onto the colour pickers.
-     *
-     * @covers \tiny_fontcolor\plugininfo::get_plugin_configuration_for_context
      */
     public function test_defined_colours_are_passed_as_flat_lists(): void {
         set_config('textcolors', json_encode([['name' => 'Brand navy', 'value' => '#404e8b']]), 'tiny_fontcolor');

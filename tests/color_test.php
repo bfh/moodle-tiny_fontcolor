@@ -16,6 +16,8 @@
 
 namespace tiny_fontcolor;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+
 /**
  * Unit tests for the color class of the fontcolor plugin.
  *
@@ -24,6 +26,7 @@ namespace tiny_fontcolor;
  * @copyright  2025 Stephan Robotta <stephan.robotta@bfh.ch>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversClass(color::class)]
 final class color_test extends \advanced_testcase {
     /**
      * Set up.
@@ -35,7 +38,6 @@ final class color_test extends \advanced_testcase {
 
     /**
      * Test the getter for the name.
-     * @covers \tiny_fontcolor\color::get_name()
      */
     public function test_get_name(): void {
         $color = new color('Black', '#000000');
@@ -50,7 +52,6 @@ final class color_test extends \advanced_testcase {
 
     /**
      * Test the getter for the value.
-     * @covers \tiny_fontcolor\color::get_value()
      */
     public function test_get_value(): void {
         $color = new color('Black', '#000000');
@@ -65,7 +66,6 @@ final class color_test extends \advanced_testcase {
 
     /**
      * Test the color name validation.
-     * @covers \tiny_fontcolor\color::has_name_error()
      */
     public function test_has_name_error(): void {
         $color = new color('Black', '#000000');
@@ -80,7 +80,6 @@ final class color_test extends \advanced_testcase {
 
     /**
      * Test the color value validation.
-     * @covers \tiny_fontcolor\color::has_value_error()
      */
     public function test_has_value_error(): void {
         $color = new color('Black', '#000000');
@@ -98,7 +97,6 @@ final class color_test extends \advanced_testcase {
 
     /**
      * Test the is_valid function.
-     * @covers \tiny_fontcolor\color::is_valid()
      */
     public function test_is_valid(): void {
         $color = new color('Black', '#000000');
